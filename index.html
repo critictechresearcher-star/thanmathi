@@ -12,9 +12,24 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@200;300;400;500;600;700&family=Italiana&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&family=Orbitron:wght@500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="shop-ui.css?v=1">
 
     
     <style>
+        /* Smooth Professional E-Commerce Motion Enhancements */
+        .btn, .btn-shop-main, .filter-btn, .value-card, .impact-item, .timeline-content {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, background 0.35s ease;
+        }
+        .value-card:hover, .impact-item:hover, .timeline-content:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 34px rgba(0, 0, 0, 0.16);
+        }
+        .hero-content > * {
+            animation: ecomFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .hero-content > *:nth-child(2) { animation-delay: 0.1s; }
+        .hero-content > *:nth-child(3) { animation-delay: 0.2s; }
+        .hero-content > *:nth-child(4) { animation-delay: 0.3s; }
 
 
 
@@ -3415,6 +3430,7 @@ html, body {
 
  <!-- ========== JAVASCRIPT ========== -->
 <script src="products.js?v=4"></script>
+<script src="cart.js?v=1"></script>
 <script>
     // ============ Gmail redirection =================
     function handleMailClick(event, email) {
@@ -3487,21 +3503,10 @@ html, body {
     function renderHomeProducts(items) {
         if (!homeGridDiv) return;
         homeGridDiv.innerHTML = '';
-        items.forEach(p => {
-            const card = document.createElement('a');
-            card.href = `product.html?id=${p.id}`;
-            card.className = 'product-card';
-            card.innerHTML = `
-                <div class="product-media">
-                    <img src="${p.images[0]}" alt="${p.name}" class="product-image" onerror="this.src='Imges/2nd.png'">
-                </div>
-                <div class="product-card-info">
-                    <span class="product-card-category">${p.category}</span>
-                    <h3 class="product-card-title">${p.name}</h3>
-                    <div class="product-card-price">${p.price}</div>
-                </div>
-            `;
-            homeGridDiv.appendChild(card);
+        items.forEach((p, idx) => {
+            if (window.ThanmathiEcom) {
+                homeGridDiv.appendChild(window.ThanmathiEcom.createProductCard(p, idx));
+            }
         });
     }
 
