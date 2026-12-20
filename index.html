@@ -1680,48 +1680,71 @@ html, body {
             position: relative;
             overflow: hidden;
             background: #1a1a1a;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 8px;
             cursor: pointer;
-            aspect-ratio: 3/4;
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
-        .product-card.featured {
-            grid-column: span 2;
-            grid-row: span 2;
-            aspect-ratio: auto;
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold-primary);
+            box-shadow: 0 12px 24px rgba(212, 175, 55, 0.12);
         }
 
         .product-media {
-            position: absolute;
-            top: 0;
-            left: 0;
+            position: relative;
             width: 100%;
-            height: 100%;
+            height: 260px;
+            background: #fff;
+            padding: 12px;
+            box-sizing: border-box;
+            overflow: hidden;
         }
 
         .product-image {
             width: 100%;
             height: 100%;
-            object-fit: cover;
-            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .product-video {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            opacity: 0;
-            transition: opacity 0.5s ease;
-        }
-
-        .product-card:hover .product-video {
-            opacity: 1;
+            object-fit: contain;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .product-card:hover .product-image {
-            transform: scale(1.1);
+            transform: scale(1.05);
+        }
+
+        .product-card-info {
+            padding: 18px 16px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+            justify-content: space-between;
+        }
+
+        .product-card-category {
+            color: var(--gold-primary);
+            font-size: 0.7rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            opacity: 0.85;
+        }
+
+        .product-card-title {
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 500;
+            margin: 0;
+        }
+
+        .product-card-price {
+            color: var(--gold-primary);
+            font-weight: 600;
+            font-size: 1.05rem;
         }
 
         .product-overlay {
@@ -2862,13 +2885,8 @@ html, body {
 
     <!-- ========== HERO SECTION ========== -->
     <section class="hero" id="home">
-        <!-- HERO VIDEO BACKGROUND -->
+        <!-- HERO BACKGROUND -->
         <div class="hero-video-container">
-            <!-- 📹 VIDEO PATH: Add your hero background video here (coconut palms/nature) -->
-            <video class="hero-video" autoplay muted loop playsinline poster="assets/images/hero-poster.jpg">
-                <source src="video/Loader Background Video - Trim.mp4" type="video/mp4">
-            </video>
-            <!-- 🖼️ FALLBACK IMAGE: If video doesn't load -->
             <img src="Imges/Gemini_Generated_Image_jqejykjqejykjqej.png" alt="Nature Background" class="hero-fallback-image">
         </div>
         <div class="hero-overlay"></div>
@@ -2942,27 +2960,14 @@ html, body {
             </div>
             <div class="about-visual reveal-right">
                 <div class="about-video-wrapper">
-                    <!-- 📹 VIDEO PATH: Craftsmanship/workshop video -->
-                    <video class="about-video" muted loop playsinline poster="small.jpeg">
-                        <source src="loader video.mp4" type="video/mp4">
-                    </video>
-                    <div class="video-play-btn" id="aboutPlayBtn">
-                        <i class="fas fa-play"></i>
-                    </div>
+                    <img src="small.jpeg" alt="Thanmathi Exports Craftsmanship" class="about-video">
                 </div>
-                
             </div>
         </div>
     </section>
 
     <!-- ========== ORIGIN SECTION ========== -->
-    <section class="section origin" id="origin">
-        <div class="origin-video-bg">
-            <!-- 📹 VIDEO PATH: Origin/nature video background -->
-            <video autoplay muted loop playsinline>
-                <source src="loader vide 2.mp4" type="video/mp4">
-            </video>
-        </div>
+    <section class="section origin" id="origin" style="background: radial-gradient(circle at center, #1c1910 0%, #0d0d0d 75%);">
         <div class="origin-intro reveal">
             <span class="origin-emoji">🌴</span>
             <h2 class="origin-title">Our Origin Story</h2>
@@ -2998,7 +3003,7 @@ html, body {
             </div>
             <div class="timeline-icon">🌴</div>
             <div class="timeline-media">
-                <img src="chatline images/Gemini_Generated_Image_o42j09o42j09o42j.png" alt="Vision Born">
+                <img src="Imges/2nd.png" alt="Vision Born">
             </div>
         </div>
 
@@ -3032,7 +3037,7 @@ html, body {
             </div>
             <div class="timeline-icon">🥥</div>
             <div class="timeline-media">
-                <img src="chatline images/Gemini_Generated_Image_thltzuthltzuthlt.png" alt="Crafting Excellence">
+                <img src="Imges/Gemini_Generated_Image_f7i320f7i320f7i3.png" alt="Crafting Excellence">
             </div>
         </div>
 
@@ -3049,7 +3054,7 @@ html, body {
             </div>
             <div class="timeline-icon">🥣</div>
             <div class="timeline-media">
-                <img src="chatline images/Gemini_Generated_Image_hjpopphjpopphjpo.png" alt="Global Impact">
+                <img src="Imges/Gemini_Generated_Image_yr69ivyr69ivyr69.png" alt="Global Impact">
             </div>
         </div>
 
@@ -3090,13 +3095,10 @@ html, body {
         </div>
     </section>
 
-    <!-- ========== BIRDS SECTION WITH VIDEO ========== -->
+    <!-- ========== BIRDS SECTION ========== -->
     <section class="birds-section">
         <div class="birds-video-bg">
-            <!-- 📹 VIDEO PATH: Birds/nature video -->
-            <video autoplay muted loop playsinline poster="Imges/Gemini_Generated_Image_yr69ivyr69ivyr69.png">
-                <source src="final images/leaf birds - Trim.mp4" type="video/mp4">
-            </video>
+            <img src="Imges/Gemini_Generated_Image_yr69ivyr69ivyr69.png" alt="Protecting Our Feathered Friends" style="width: 100%; height: 100%; object-fit: cover;">
         </div>
         <div class="birds-overlay"></div>
         <div class="birds-content reveal">
@@ -3111,14 +3113,8 @@ html, body {
         </div>
     </section>
 
-    <!-- ========== PRODUCT SHOWCASE VIDEO ========== -->
-    <section class="product-showcase">
-        <div class="showcase-video-bg">
-            <!-- 📹 VIDEO PATH: Product showcase/rotating products video -->
-            <video autoplay muted loop playsinline>
-                <source src="final images/handcraft.mp4" type="video/mp4">
-            </video>
-        </div>
+    <!-- ========== PRODUCT SHOWCASE ========== -->
+    <section class="product-showcase" style="background: radial-gradient(circle at center, #1b170e 0%, #0d0d0d 75%);">
         <div class="showcase-content reveal">
             <span class="section-label" style="color: var(--gold-primary);"> Our Artistry</span>
             <h2 class="showcase-title">Handcrafted With Love & Purpose</h2>
@@ -3140,143 +3136,10 @@ html, body {
             </p>
         </div>
 
-        <div class="filter-container">
-            <button class="filter-btn active" data-filter="all">All Products ✨</button>
-            <button class="filter-btn" data-filter="feeders">Bird Feeders 🐦</button>
-            <button class="filter-btn" data-filter="nests">Bird Nests 🪺</button>
-            <button class="filter-btn" data-filter="cups">Ice Cream Cups 🍨</button>
-            <button class="filter-btn" data-filter="bowls">Bowls & Dishes 🥥</button>
-        </div>
+        <div class="filter-container" id="home-filters"></div>
 
         <div class="products-wrapper">
-            <div class="products-grid">
-                <!-- Featured Product with Video -->
-                <div class="product-card featured reveal" data-category="feeders">
-                    <span class="product-tag">⭐ Featured</span>
-                    <div class="product-media">
-                        <!-- 🖼️ IMAGE PATH: Oval bird feeder image -->
-                        <img src="prodcut image/feeder/WhatsApp Image 2026-01-18 at 12.31.05 PM.jpeg" alt="Oval Cut Bird Feeder" class="product-image">
-                        <!-- 📹 VIDEO PATH: Product hover video -->
-                        <video class="product-video" muted loop playsinline>
-                            <source src="" type="video/mp4">
-                        </video>
-                    </div>
-                    <div class="product-overlay">
-                        <span class="product-emoji">🐦</span>
-                        <h3 class="product-name">Oval Cut Bird Feeder</h3>
-                        <p class="product-desc">Ideal for multiple bird species with spacious feeding area and natural smooth curves.</p>
-                        
-                    </div>
-                </div>
-
-                <!-- Bird Feeders -->
-                <div class="product-card reveal" data-category="feeders">
-                    <div class="product-media">
-                        <!-- 🖼️ IMAGE PATH -->
-                        <img src="prodcut image/feeder/WhatsApp Image 2026-01-18 at 12.31.16 PM (1).jpeg" alt="V-Cut Bird Feeder" class="product-image">
-                    </div>
-                    <div class="product-overlay">
-                        <span class="product-emoji">🕊️</span>
-                        <h3 class="product-name">V-Cut Bird Feeder</h3>
-                        <p class="product-desc">V-shaped design allows seeds to flow naturally while preventing spillage.</p>
-                        
-                    </div>
-                </div>
-
-                <div class="product-card reveal" data-category="feeders">
-                    <div class="product-media">
-                        <!-- 🖼️ IMAGE PATH -->
-                        <img src="prodcut image/feeder/WhatsApp Image 2026-01-18 at 12.32.04 PM.jpeg" alt="Three-Hole Feeder" class="product-image">
-                    </div>
-                    <div class="product-overlay">
-                        <span class="product-emoji">🐤</span>
-                        <h3 class="product-name">Three-Hole Feeder</h3>
-                        <p class="product-desc">Three separate feeding stations for multiple birds simultaneously.</p>
-                        
-                    </div>
-                </div>
-
-                <!-- Bird Nests -->
-                <div class="product-card reveal" data-category="nests">
-                    <span class="product-tag">🏆 Premium</span>
-                    <div class="product-media">
-                        <!-- 🖼️ IMAGE PATH -->
-                        <img src="prodcut image/Nest images/WhatsApp Image 2026-01-18 at 12.31.13 PM (2).jpeg" alt="Double Cap Nest" class="product-image">
-                    </div>
-                    <div class="product-overlay">
-                        <span class="product-emoji">🪺</span>
-                        <h3 class="product-name">Double Cap Bird Nest</h3>
-                        <p class="product-desc">Dual protective covers for excellent weather protection and predator defense.</p>
-                    </div>
-                </div>
-
-                <div class="product-card reveal" data-category="nests">
-                    <div class="product-media">
-                        <!-- 🖼️ IMAGE PATH -->
-                        <img src="prodcut image/Nest images/WhatsApp Image 2026-01-18 at 12.31.37 PM (1).jpeg" alt="Single Cap Nest" class="product-image">
-                    </div>
-                    <div class="product-overlay">
-                        <span class="product-emoji">🏠</span>
-                        <h3 class="product-name">Single Cap Bird Nest</h3>
-                        <p class="product-desc">Standard protective design versatile for various bird species.</p>
-                    </div>
-                </div>
-
-                <!-- Ice Cream Cups -->
-                <div class="product-card reveal" data-category="cups">
-                    <span class="product-tag">🔥 Best Seller</span>
-                    <div class="product-media">
-                        <!-- 🖼️ IMAGE PATH -->
-                        <img src="prodcut image/cup/WhatsApp Image 2026-01-18 at 12.31.18 PM.jpeg" alt="Ice Cream Cups" class="product-image">
-                        <!-- 📹 VIDEO PATH -->
-                        <video class="product-video" muted loop playsinline>
-                            <source src="" type="video/mp4">
-                        </video>
-                    </div>
-                    <div class="product-overlay">
-                        <span class="product-emoji">🍨</span>
-                        <h3 class="product-name">Coconut Ice Cream Cups</h3>
-                        <p class="product-desc">Premium cups with natural insulation. Perfect for vendors.</p>
-                    </div>
-                </div>
-
-                <div class="product-card reveal" data-category="cups">
-                    <div class="product-media">
-                        <!-- 🖼️ IMAGE PATH -->
-                        <img src="prodcut image/cup/WhatsApp Image 2026-01-18 at 12.31.26 PM (1).jpeg" alt="Matt Finish Cup" class="product-image">
-                    </div>
-                    <div class="product-overlay">
-                        <span class="product-emoji">🥥</span>
-                        <h3 class="product-name">Matt Finish Cups</h3>
-                        <p class="product-desc">Natural earthy aesthetic for eco-conscious brands.</p>
-                    </div>
-                </div>
-
-                <!-- Bowls -->
-                <div class="product-card reveal" data-category="bowls">
-                    <div class="product-media">
-                        <!-- 🖼️ IMAGE PATH -->
-                        <img src="prodcut image/cup/WhatsApp Image 2026-01-18 at 12.31.48 PM (1).jpeg" alt="Serving Bowl" class="product-image">
-                    </div>
-                    <div class="product-overlay">
-                        <span class="product-emoji">🥗</span>
-                        <h3 class="product-name">Premium Serving Bowl</h3>
-                        <p class="product-desc">Versatile bowl perfect for desserts and hospitality.</p>
-                    </div>
-                </div>
-
-                <div class="product-card reveal" data-category="bowls">
-                    <div class="product-media">
-                        <!-- 🖼️ IMAGE PATH -->
-                        <img src="prodcut image/cup/WhatsApp Image 2026-01-18 at 12.31.15 PM (1).jpeg" alt="Snack Bowl" class="product-image">
-                    </div>
-                    <div class="product-overlay">
-                        <span class="product-emoji">🥜</span>
-                        <h3 class="product-name">Snack & Appetizer Bowl</h3>
-                        <p class="product-desc">Perfect size for snacks, nuts, and appetizers.</p>
-                    </div>
-                </div>
-            </div>
+            <div class="products-grid" id="home-products-grid"></div>
         </div>
     </section>
     
@@ -3559,6 +3422,7 @@ html, body {
     </footer>
 
  <!-- ========== JAVASCRIPT ========== -->
+<script src="products.js?v=3"></script>
 <script>
     // ============ Gmail redirection =================
     function handleMailClick(event, email) {
@@ -3624,35 +3488,45 @@ html, body {
     window.addEventListener('scroll', revealOnScroll);
     window.addEventListener('load', revealOnScroll);
 
-    // ========== PRODUCT FILTER ==========
-    const filterBtns = document.querySelectorAll('.filter-btn');
-    const productCards = document.querySelectorAll('.product-card');
+    // ========== PRODUCT FILTER (SYNCED WITH products.js) ==========
+    const homeFiltersDiv = document.getElementById('home-filters');
+    const homeGridDiv = document.getElementById('home-products-grid');
 
-    if (filterBtns.length > 0) {
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                filterBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                
-                const filter = btn.dataset.filter;
-                
-                productCards.forEach(card => {
-                    if (filter === 'all' || card.dataset.category === filter) {
-                        card.style.display = 'block';
-                        setTimeout(() => {
-                            card.style.opacity = '1';
-                            card.style.transform = 'translateY(0)';
-                        }, 50);
-                    } else {
-                        card.style.opacity = '0';
-                        card.style.transform = 'translateY(20px)';
-                        setTimeout(() => {
-                            card.style.display = 'none';
-                        }, 300);
-                    }
-                });
-            });
+    function renderHomeProducts(items) {
+        if (!homeGridDiv) return;
+        homeGridDiv.innerHTML = '';
+        items.forEach(p => {
+            const card = document.createElement('a');
+            card.href = `product.html?id=${p.id}`;
+            card.className = 'product-card';
+            card.innerHTML = `
+                <div class="product-media">
+                    <img src="${p.images[0]}" alt="${p.name}" class="product-image" onerror="this.src='Imges/2nd.png'">
+                </div>
+                <div class="product-card-info">
+                    <span class="product-card-category">${p.category}</span>
+                    <h3 class="product-card-title">${p.name}</h3>
+                    <div class="product-card-price">${p.price}</div>
+                </div>
+            `;
+            homeGridDiv.appendChild(card);
         });
+    }
+
+    if (typeof catalogProducts !== 'undefined' && homeFiltersDiv && homeGridDiv) {
+        const homeCategories = ['All', ...new Set(catalogProducts.map(p => p.category))];
+        homeCategories.forEach(cat => {
+            const btn = document.createElement('button');
+            btn.className = cat === 'All' ? 'filter-btn active' : 'filter-btn';
+            btn.textContent = cat === 'All' ? 'All Products ✨' : cat;
+            btn.addEventListener('click', () => {
+                homeFiltersDiv.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderHomeProducts(cat === 'All' ? catalogProducts : catalogProducts.filter(p => p.category === cat));
+            });
+            homeFiltersDiv.appendChild(btn);
+        });
+        renderHomeProducts(catalogProducts);
     }
 
     // ========== TESTIMONIAL SLIDER ==========
@@ -3827,27 +3701,6 @@ html, body {
             }
         });
     });
-
-    // ========== TOUCH SUPPORT ==========
-    if ('ontouchstart' in window) {
-        productCards.forEach(card => {
-            card.addEventListener('touchstart', function() {
-                const overlay = this.querySelector('.product-overlay');
-                const desc = this.querySelector('.product-desc');
-                const cta = this.querySelector('.product-cta');
-                
-                if (overlay) overlay.style.opacity = '1';
-                if (desc) {
-                    desc.style.opacity = '1';
-                    desc.style.transform = 'translateY(0)';
-                }
-                if (cta) {
-                    cta.style.opacity = '1';
-                    cta.style.transform = 'translateY(0)';
-                }
-            });
-        });
-    }
 
 </script>
 </body>
