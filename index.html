@@ -231,12 +231,43 @@ html, body {
         /* Navbar scrolled aagum podhu white-ah irukanum */
         .navbar.scrolled {
             background: rgba(255, 255, 255, 0.95) !important;
-            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.05) !important;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.08) !important;
         }
 
-        /* Dark area-la irundha text-ah dark-ah matha */
-        .nav-link, .nav-logo {
+        /* Keep navbar text crisp light over dark hero, green when scrolled onto white */
+        .navbar:not(.scrolled) .nav-link,
+        .navbar:not(.scrolled) .nav-logo {
+            color: #f9f7f2 !important;
+        }
+        .navbar:not(.scrolled) .menu-btn span {
+            background: #f9f7f2 !important;
+        }
+        .navbar.scrolled .nav-link,
+        .navbar.scrolled .nav-logo {
             color: var(--brand-green) !important;
+        }
+
+        @keyframes heroBreathe {
+            0%, 100% { opacity: 0.75; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.06); }
+        }
+        .hero-aesthetic-bg {
+            background:
+                radial-gradient(ellipse at 18% 22%, rgba(107, 142, 97, 0.36) 0%, transparent 50%),
+                radial-gradient(ellipse at 82% 78%, rgba(104, 169, 34, 0.25) 0%, transparent 52%),
+                radial-gradient(circle at 50% 45%, rgba(212, 175, 55, 0.12) 0%, transparent 58%),
+                linear-gradient(160deg, #0b140b 0%, #122014 48%, #090e09 100%) !important;
+        }
+        .hero-aesthetic-bg::before {
+            content: '';
+            position: absolute;
+            inset: -10%;
+            background:
+                radial-gradient(circle at 30% 35%, rgba(116, 183, 46, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 72% 65%, rgba(212, 175, 55, 0.12) 0%, transparent 45%);
+            animation: heroBreathe 10s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
         }
 
         /* Section titles screenshot maari vara */
@@ -2877,8 +2908,8 @@ html, body {
         </a>
         <ul class="nav-menu">
             <li><a href="#home" class="nav-link">Home</a></li>
-            <li><a href="#origin" class="nav-link">Origin</a></li>
             <li><a href="#collections" class="nav-link">Collections</a></li>
+            <li><a href="#origin" class="nav-link">Origin</a></li>
             <li><a href="#impact" class="nav-link">Impact</a></li>
             <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
@@ -2892,14 +2923,14 @@ html, body {
     <!-- Mobile Menu -->
     <div class="mobile-menu">
         <a href="#home">Home</a>
-        <a href="#origin">Origin</a>
         <a href="#collections">Collections</a>
+        <a href="#origin">Origin</a>
         <a href="#impact">Impact</a>
         <a href="#contact">Contact</a>
     </div>
 
     <!-- ========== HERO SECTION ========== -->
-    <section class="hero" id="home" style="background: #0d0d0d;">
+    <section class="hero hero-aesthetic-bg" id="home">
         <div class="hero-overlay"></div>
         <div class="hero-gradient-animation"></div>
         
@@ -2974,6 +3005,23 @@ html, body {
                     <img src="small.jpeg" alt="Thanmathi Exports Craftsmanship" class="about-video">
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- ========== COLLECTIONS SECTION ========== -->
+    <section class="section collections" id="collections">
+        <div class="section-header reveal">
+            <div class="section-label" style="color: var(--gold-primary);">🛍️ Our Collections</div>
+            <h2 class="section-title light">Premium Sustainable Products </h2>
+            <p class="section-desc light">
+                Each product tells a story of sustainability, craftsmanship, and care
+            </p>
+        </div>
+
+        <div class="filter-container" id="home-filters"></div>
+
+        <div class="products-wrapper">
+            <div class="products-grid" id="home-products-grid"></div>
         </div>
     </section>
 
@@ -3132,24 +3180,6 @@ html, body {
             <a href="#collections" class="btn btn-gold">Explore Full Collection 🛍️</a>
         </div>
     </section>
-
-    <!-- ========== COLLECTIONS SECTION ========== -->
-    <section class="section collections" id="collections">
-        <div class="section-header reveal">
-            <div class="section-label" style="color: var(--gold-primary);">🛍️ Our Collections</div>
-            <h2 class="section-title light">Premium Sustainable Products </h2>
-            <p class="section-desc light">
-                Each product tells a story of sustainability, craftsmanship, and care
-            </p>
-        </div>
-
-        <div class="filter-container" id="home-filters"></div>
-
-        <div class="products-wrapper">
-            <div class="products-grid" id="home-products-grid"></div>
-        </div>
-    </section>
-    
 
     <!-- ========== IMPACT SECTION ========== -->
     <section class="section impact" id="impact">
