@@ -84,7 +84,7 @@
         document.body.appendChild(drawer);
     }
 
-   function openCart() {
+    function openCart() {
         ensureCartUI();
         document.getElementById('ecom-cart-backdrop').classList.add('open');
         document.getElementById('ecom-cart-drawer').classList.add('open');
@@ -102,6 +102,7 @@
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') closeCart();
     });
+
     function renderCart() {
         ensureCartUI();
         const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
@@ -129,7 +130,7 @@
             if (unit !== null) numericTotal += unit * item.qty;
             else hasQuoteItems = true;
 
-           const row = document.createElement('div');
+            const row = document.createElement('div');
             row.className = 'ecom-cart-item';
             row.innerHTML = `
                 <img src="${p.images[0]}" alt="${p.name}" class="ecom-cart-item-img" onerror="this.src='Imges/2nd.png'">
@@ -161,6 +162,8 @@
                 renderCart();
             });
             container.appendChild(row);
+        });
+
         totalEl.textContent = hasQuoteItems && numericTotal === 0
             ? 'Quote on WhatsApp'
             : (hasQuoteItems ? `₹${numericTotal.toFixed(2)} + Quote items` : `₹${numericTotal.toFixed(2)}`);
@@ -173,6 +176,14 @@
         else cart.push({ id: productId, qty: count });
         saveJson(CART_KEY, cart);
         renderCart();
+
+        const badge = document.getElementById('ecom-cart-count');
+        if (badge) {
+            badge.classList.remove('pop');
+            void badge.offsetWidth;
+            badge.classList.add('pop');
+        }
+
         const p = (typeof catalogProducts !== 'undefined') ? catalogProducts.find(x => x.id === productId) : null;
         showToast(`Added ${count} × ${p ? p.name : 'item'} to cart`);
     }
