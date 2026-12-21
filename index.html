@@ -9,12 +9,9 @@
     <!-- Premium Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@200;300;400;500;600;700&family=Italiana&display=swap" rel="stylesheet">
+   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600;700&family=Orbitron:wght@500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&family=Orbitron:wght@500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="shop-ui.css?v=1">
-
-    
+    <link rel="stylesheet" href="shop-ui.css?v=2">
     <style>
         /* Smooth Professional E-Commerce Motion Enhancements */
         .btn, .btn-shop-main, .filter-btn, .value-card, .impact-item, .timeline-content {
@@ -51,200 +48,83 @@
 
 
 
-/* 1. UNIVERSAL FIX (Side scroll-ah stop panna) */
-html, body {
-    max-width: 100vw;
-    overflow-x: hidden;
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+/* ========== ROOT VARIABLES (All variables properly defined) ========== */
+        :root {
+            --white: #FFFFFF;
+            --text-dark: #222622;
+            --brand-green: #4F7942;
+            --brand-brown: #5C4634;
 
-* {
-    box-sizing: border-box;
-}
+            --gold-primary: #6B8E61;
+            --gold-light: #F9F7F2;
+            --gold-dark: #3E5936;
+            --copper: #5A7D50;
+            --bronze: #7D6752;
+            --champagne: #6E5B4B;
+            --cream: #FFFFFF;
+            --ivory: #F8F6F1;
+            --forest: #2F4F2F;
+            --sage: #A3B899;
+            --moss: #1E331E;
+            --charcoal: #222622;
+            --obsidian: #111812;          /* Restored dark surface for dark sections */
+            --smoke: #5E5A54;
 
-/* 2. FULL MOBILE RESPONSIVE CODE (Copy everything below) */
-@media (max-width: 768px) {
-    
-    /* Global Section Spacing */
-    .section {
-        padding: 50px 5% !important;
-    }
+            --gold-gradient: linear-gradient(135deg, #68A922 0%, #4F8814 100%);
+            --dark-gradient: linear-gradient(180deg, #FFFFFF 0%, #F8F6F1 100%);
+            --shadow-gold: 0 12px 28px rgba(79, 136, 20, 0.2);
+            --shadow-dark: 0 12px 32px rgba(0, 0, 0, 0.08);
+            --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
-    /* Navbar Fix (Logo matrum Hamburger correct-ah align aaga) */
-    .navbar {
-        padding: 10px 5% !important;
-    }
+            --font-display: 'Cinzel', serif;
+            --font-elegant: 'Cormorant Garamond', serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
 
-    .nav-logo img {
-        height: 40px !important; /* Mobile logo size */
-    }
+        /* ========== FIXED GLOBAL RESET ========== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    /* Titles Fix (Women Empower, Testimonials - Screenshot prachana) */
-    .hero-title, 
-    .section-label, 
-    .section-title, 
-    .origin-title, 
-    .showcase-title {
-        font-size: clamp(1.8rem, 8vw, 2.6rem) !important;
-        line-height: 1.2 !important;
-        text-align: center !important;
-        width: 100% !important;
-        word-wrap: break-word !important;
-        margin-bottom: 20px !important;
-    }
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+            max-width: 100vw;
+            overflow-x: clip; /* Better than hidden: keeps position:sticky working! */
+        }
 
-    /* Subtitles Fix */
-    .hero-subtitle, 
-    .section-desc, 
-    .origin-subtitle {
-        font-size: 0.95rem !important;
-        line-height: 1.6 !important;
-        padding: 0 10px !important;
-        text-align: center !important;
-    }
-
-    /* Empowerment Section Fix (Icon matrum Text alignment) */
-    .empowerment-container {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 30px !important;
-    }
-
-    .empowerment-media {
-        grid-template-columns: 1fr !important; /* Image-lam onnu mela onnu vara */
-    }
-
-    .empowerment-item {
-        display: flex !important;
-        flex-direction: row !important; /* Icon side-la text side-la */
-        align-items: flex-start !important;
-        text-align: left !important;
-        gap: 15px !important;
-        padding: 15px 0 !important;
-    }
-
-    .empowerment-icon {
-        width: 45px !important;
-        height: 45px !important;
-        min-width: 45px !important; /* Icon squeeze aagathu */
-        font-size: 1.2rem !important;
-    }
-
-    /* Origin Section (Images stack) */
-    .origin-intro {
-        padding: 80px 5% !important;
-    }
-
-    /* Timeline Section Fix (Zig-Zag-ah straight line-ah matha) */
-    .timeline-line {
-        left: 20px !important;
-        transform: none !important;
-    }
-
-    .timeline-item, 
-    .timeline-item:nth-child(even) {
-        flex-direction: column !important;
-        align-items: flex-start !important;
-        padding-left: 50px !important;
-        margin-bottom: 50px !important;
-    }
-
-    .timeline-content, 
-    .timeline-media {
-        width: 100% !important;
-    }
-
-    .timeline-icon {
-        left: 20px !important;
-        top: 0 !important;
-        transform: translateX(-50%) !important;
-        width: 40px !important;
-        height: 40px !important;
-    }
-
-    /* Testimonials Fix */
-    .testimonial-quote {
-        font-size: 1.1rem !important;
-        line-height: 1.6 !important;
-    }
-
-    .testimonial-emoji {
-        font-size: 2.5rem !important;
-    }
-
-    /* Contact Section Fix */
-    .contact-container {
-        grid-template-columns: 1fr !important;
-        gap: 40px !important;
-    }
-
-    .form-row {
-        grid-template-columns: 1fr !important; /* Name & Email onnu mela onnu */
-        gap: 15px !important;
-    }
-
-    /* Buttons Fix */
-    .hero-cta {
-        flex-direction: column !important;
-        gap: 15px !important;
-        width: 100% !important;
-    }
-
-    .btn {
-        width: 100% !important;
-        text-align: center !important;
-        padding: 15px 20px !important;
-    }
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        html, body {
-    overflow-x: hidden; /* Side scroll-ah stop pannum */
-    width: 100%;
-    margin: 0;
-    padding: 0;
-            body {
-            background: var(--white); /* Force white background */
+        body {
+            font-family: var(--font-body);
+            background: var(--white);
             color: var(--text-dark);
+            overflow-x: clip;
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* Navbar scrolled aagum podhu white-ah irukanum */
+        /* Navbar contrast: white on dark hero, green on white scroll bar */
         .navbar.scrolled {
-            background: rgba(255, 255, 255, 0.95) !important;
-            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.08) !important;
+            background: rgba(255, 255, 255, 0.96) !important;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08) !important;
+            padding: 12px 5% !important;
         }
-
-        /* Keep navbar text crisp light over dark hero, green when scrolled onto white */
         .navbar:not(.scrolled) .nav-link,
         .navbar:not(.scrolled) .nav-logo {
-            color: #f9f7f2 !important;
+            color: #F9F7F2 !important;
         }
         .navbar:not(.scrolled) .menu-btn span {
-            background: #f9f7f2 !important;
+            background: #F9F7F2 !important;
         }
         .navbar.scrolled .nav-link,
         .navbar.scrolled .nav-logo {
             color: var(--brand-green) !important;
+        }
+        .navbar.scrolled .menu-btn span {
+            background: var(--brand-green) !important;
         }
 
         @keyframes heroBreathe {
@@ -268,46 +148,6 @@ html, body {
             animation: heroBreathe 10s ease-in-out infinite;
             pointer-events: none;
             z-index: 0;
-        }
-
-        /* Section titles screenshot maari vara */
-        .section-title {
-            color: var(--brand-brown) !important;
-        }
-}
-
-
-* {
-    box-sizing: border-box; /* Padding nala width increase aagatha mari paathukum */
-}
-        /* ========== ROOT VARIABLES ========== */
-              /* ========== UPDATED ROOT (Same names, New Nature Colors) ========== */
-        :root {
-            /* Map Gold/Black names to Green/Brown/White colors */
-            --gold-primary: #6B8E61;      /* Screenshot Green */
-            --gold-light: #F9F7F2;        /* Light Cream */
-            --gold-dark: #4A4A4A;         /* Dark Text */
-            --copper: #6B8E61;            /* Green */
-            --bronze: #7D6752;            /* Screenshot Brown */
-            --champagne: #7D6752;         /* Brown for text */
-            --cream: #FFFFFF;             /* Main Background White */
-            --ivory: #F9F7F2;             /* Secondary Background */
-            --forest: #6B8E61;            /* Green */
-            --sage: #A3B899;              /* Muted Green */
-            --moss: #4A4A4A;              /* Dark text color */
-            --charcoal: #333333;          /* Dark text */
-            --obsidian: #FFFFFF;          /* Making Black area into White */
-            --smoke: #7D6752;             /* Brown */
-            
-            --gold-gradient: linear-gradient(135deg, #6B8E61 0%, #8EB085 100%);
-            --dark-gradient: linear-gradient(180deg, #FFFFFF 0%, #F9F7F2 100%);
-            
-            --shadow-gold: 0 10px 30px rgba(107, 142, 97, 0.15);
-            --shadow-dark: 0 10px 30px rgba(0, 0, 0, 0.05);
-            
-            --font-display: 'Cinzel', serif;
-            --font-elegant: 'Cormorant Garamond', serif;
-            --font-body: 'Montserrat', sans-serif;
         }
 
         /* ========== RESET & BASE ========== */
