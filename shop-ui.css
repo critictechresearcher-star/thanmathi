@@ -312,6 +312,7 @@
     right: 0;
     width: min(420px, 100vw);
     height: 100vh;
+    height: 100dvh; /* Prevents mobile Safari/Chrome bottom bar from hiding Checkout button */
     background: #ffffff;
     color: #111827;
     z-index: 9999;
@@ -478,4 +479,135 @@
 .ecom-toast.show {
     opacity: 1;
     transform: translateY(0);
+}
+/* ========== CART BADGE BOUNCE & DRAWER QTY CONTROLS ========== */
+@keyframes ecomBadgePop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.38); }
+    100% { transform: scale(1); }
+}
+
+.ecom-cart-badge.pop {
+    animation: ecomBadgePop 0.35s var(--ecom-ease);
+}
+
+.ecom-drawer-qty {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.ecom-drawer-qty button {
+    width: 26px;
+    height: 26px;
+    border: none;
+    background: #f3f4f6;
+    color: var(--ecom-green-dark);
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ecom-drawer-qty span {
+    min-width: 22px;
+    text-align: center;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+/* Prevent sticky hover lift on touchscreens */
+@media (hover: none) {
+    .ecom-product-card:hover {
+        transform: none;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    }
+    .ecom-product-card:hover .ecom-product-stage img {
+        transform: none;
+    }
+}
+
+/* ========== MOBILE 2-COLUMN E-COMMERCE CARD OPTIMIZATION ========== */
+@media (max-width: 640px) {
+    .ecom-product-card {
+        border-radius: 12px;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .ecom-product-stage {
+        height: 165px;
+        padding: 14px 12px 18px;
+    }
+
+    .ecom-stage-actions {
+        top: 8px;
+        left: 8px;
+        right: 8px;
+    }
+
+    .ecom-icon-btn {
+        width: 30px;
+        height: 30px;
+        font-size: 0.8rem;
+    }
+
+    .ecom-card-body {
+        padding: 10px 10px 12px;
+        gap: 6px;
+    }
+
+    .ecom-card-cat {
+        font-size: 0.6rem;
+        padding: 3px 8px;
+        letter-spacing: 0.6px;
+    }
+
+    .ecom-card-title {
+        font-size: 0.84rem;
+        min-height: 2.5em;
+    }
+
+    .ecom-card-price {
+        font-size: 0.94rem;
+    }
+
+    /* Stack qty + Add button cleanly inside narrow 2-column mobile cards */
+    .ecom-card-controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+    }
+
+    .ecom-qty-box {
+        height: 32px;
+        justify-content: space-between;
+    }
+
+    .ecom-qty-btn {
+        width: 32%;
+    }
+
+    .ecom-add-btn {
+        height: 36px;
+        font-size: 0.78rem;
+        width: 100%;
+    }
+
+    /* Compact Floating Cart Button & Toast on Mobile */
+    .ecom-cart-fab {
+        bottom: max(16px, env(safe-area-inset-bottom));
+        right: 16px;
+        padding: 10px 16px;
+        font-size: 0.85rem;
+    }
+
+    .ecom-toast {
+        bottom: 72px;
+        right: 16px;
+        left: 16px;
+        text-align: center;
+    }
 }
