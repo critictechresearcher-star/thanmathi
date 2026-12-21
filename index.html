@@ -3217,9 +3217,9 @@
         </div>
     </footer>
 
- <!-- ========== JAVASCRIPT ========== -->
+<!-- ========== JAVASCRIPT ========== -->
 <script src="products.js?v=4"></script>
-<script src="cart.js?v=2"></script>
+<script src="cart.js?v=3"></script>
 <script>
     // ============ Gmail redirection =================
     function handleMailClick(event, email) {
@@ -3286,11 +3286,32 @@
         if (!homeGridDiv) return;
         homeGridDiv.innerHTML = '';
         const fragment = document.createDocumentFragment();
+
         items.forEach((p, idx) => {
-            if (window.ThanmathiEcom) {
+            if (window.ThanmathiEcom && typeof window.ThanmathiEcom.createProductCard === 'function') {
                 fragment.appendChild(window.ThanmathiEcom.createProductCard(p, idx));
+            } else {
+                const imgSrc = (p.images && p.images[0]) ? p.images[0] : 'Imges/2nd.png';
+                const card = document.createElement('div');
+                card.className = 'ecom-product-card';
+                card.innerHTML = `
+                    <div class="ecom-product-stage">
+                        <a href="product.html?id=${p.id}" class="ecom-card-link" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;">
+                            <img src="${imgSrc}" alt="${p.name}" loading="lazy" onerror="this.src='Imges/2nd.png'">
+                        </a>
+                    </div>
+                    <div class="ecom-card-body">
+                        <span class="ecom-card-cat">${p.category}</span>
+                        <a href="product.html?id=${p.id}" class="ecom-card-link">
+                            <h3 class="ecom-card-title">${p.name}</h3>
+                        </a>
+                        <div class="ecom-card-price">${p.price}</div>
+                    </div>
+                `;
+                fragment.appendChild(card);
             }
         });
+
         homeGridDiv.appendChild(fragment);
     }
 
