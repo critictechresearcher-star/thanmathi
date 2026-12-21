@@ -84,10 +84,11 @@
         document.body.appendChild(drawer);
     }
 
-    function openCart() {
+   function openCart() {
         ensureCartUI();
         document.getElementById('ecom-cart-backdrop').classList.add('open');
         document.getElementById('ecom-cart-drawer').classList.add('open');
+        document.body.style.overflow = 'hidden';
     }
 
     function closeCart() {
@@ -95,8 +96,12 @@
         const drawer = document.getElementById('ecom-cart-drawer');
         if (backdrop) backdrop.classList.remove('open');
         if (drawer) drawer.classList.remove('open');
+        document.body.style.overflow = '';
     }
 
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeCart();
+    });
     function renderCart() {
         ensureCartUI();
         const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
@@ -124,24 +129,38 @@
             if (unit !== null) numericTotal += unit * item.qty;
             else hasQuoteItems = true;
 
-            const row = document.createElement('div');
+           const row = document.createElement('div');
             row.className = 'ecom-cart-item';
             row.innerHTML = `
                 <img src="${p.images[0]}" alt="${p.name}" class="ecom-cart-item-img" onerror="this.src='Imges/2nd.png'">
                 <div class="ecom-cart-item-info">
                     <div class="ecom-cart-item-name">${p.name}</div>
-                    <div class="ecom-cart-item-price">${p.price} &times; ${item.qty}</div>
+                    <div class="ecom-cart-item-price">${p.price}</div>
+                    <div class="ecom-drawer-qty">
+                        <button type="button" class="drawer-dec" aria-label="Decrease">-</button>
+                        <span>${item.qty}</span>
+                        <button type="button" class="drawer-inc" aria-label="Increase">+</button>
+                    </div>
                 </div>
                 <button type="button" class="ecom-cart-remove" aria-label="Remove item">&times;</button>
             `;
+            row.querySelector('.drawer-dec').addEventListener('click', () => {
+                if (item.qty > 1) item.qty -= 1;
+                else cart = cart.filter(x => x.id !== item.id);
+                saveJson(CART_KEY, cart);
+                renderCart();
+            });
+            row.querySelector('.drawer-inc').addEventListener('click', () => {
+                item.qty += 1;
+                saveJson(CART_KEY, cart);
+                renderCart();
+            });
             row.querySelector('.ecom-cart-remove').addEventListener('click', () => {
                 cart = cart.filter(x => x.id !== item.id);
                 saveJson(CART_KEY, cart);
                 renderCart();
             });
             container.appendChild(row);
-        });
-
         totalEl.textContent = hasQuoteItems && numericTotal === 0
             ? 'Quote on WhatsApp'
             : (hasQuoteItems ? `₹${numericTotal.toFixed(2)} + Quote items` : `₹${numericTotal.toFixed(2)}`);
