@@ -312,12 +312,12 @@
         }
 
        /* ========== NAVIGATION ========== */
-        .navbar {
+       .navbar {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
-            padding: 25px 5%;
+            padding: 14px 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -347,8 +347,10 @@
         }
 
         .nav-logo img {
-            height: 60px; /* 40px-ilirundhu 60px-ku maathirukkum (You can change the value as needed) */
-            width: auto; /* Aspect ratio-va maintain panna (To maintain aspect ratio) */
+            height: 46px;
+            width: auto;
+            border-radius: 6px; /* Softens the square white edges around the logo */
+            
         }
         .nav-menu {
             display: flex;
@@ -475,6 +477,7 @@
         .hero {
             min-height: 100vh;
             min-height: 100dvh;
+            padding: 96px 5% 40px; /* Clears fixed navbar at top & keeps breathing room at bottom */
             position: relative;
             display: flex;
             align-items: center;
@@ -544,11 +547,12 @@
             0%, 100% { opacity: 0.3; }
             50% { opacity: 0.6; }
         }
-
+        
         .hero-content {
             text-align: center;
-            padding: 0 8%;
-            max-width: 1200px;
+            padding: 0 2%;
+            max-width: 980px;
+            width: 100%;
             position: relative;
             z-index: 2;
         }
@@ -556,12 +560,12 @@
         .hero-badge {
             display: inline-flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             background: rgba(212, 175, 55, 0.15);
             border: 1px solid rgba(212, 175, 55, 0.3);
-            padding: 12px 28px;
+            padding: 8px 22px;
             border-radius: 50px;
-            margin-bottom: 35px;
+            margin-bottom: 20px;
             backdrop-filter: blur(10px);
             opacity: 0;
             animation: fadeUp 1s ease 0.3s forwards;
@@ -569,21 +573,21 @@
 
         .hero-badge span {
             font-family: var(--font-body);
-            font-size: clamp(0.65rem, 1.5vw, 0.8rem);
+            font-size: clamp(0.65rem, 1vw, 0.78rem);
             font-weight: 500;
             color: var(--gold-primary);
-            letter-spacing: 3px;
+            letter-spacing: 2.5px;
             text-transform: uppercase;
         }
 
         .hero-title {
             font-family: var(--font-display);
-            font-size: clamp(2.2rem, 8vw, 5.5rem);
+            font-size: clamp(2rem, 4.3vw, 3.9rem); /* Fits cleanly on 2 lines on laptops */
             font-weight: 500;
             color: var(--cream);
-            line-height: 1.1;
-            margin-bottom: 30px;
-            letter-spacing: 2px;
+            line-height: 1.15;
+            margin-bottom: 18px;
+            letter-spacing: 1.5px;
             opacity: 0;
             animation: fadeUp 1s ease 0.5s forwards;
         }
@@ -597,13 +601,13 @@
 
         .hero-subtitle {
             font-family: var(--font-elegant);
-            font-size: clamp(1.1rem, 3vw, 1.6rem);
+            font-size: clamp(1rem, 1.6vw, 1.35rem);
             font-weight: 400;
             font-style: italic;
             color: var(--champagne);
-            max-width: 700px;
-            margin: 0 auto 50px;
-            line-height: 1.8;
+            max-width: 680px;
+            margin: 0 auto 28px;
+            line-height: 1.65;
             opacity: 0;
             animation: fadeUp 1s ease 0.7s forwards;
         }
@@ -619,12 +623,12 @@
 
         .btn {
             font-family: var(--font-body);
-            font-size: clamp(0.7rem, 1.5vw, 0.8rem);
+            font-size: clamp(0.7rem, 1.1vw, 0.8rem);
             font-weight: 600;
             letter-spacing: 2px;
             text-transform: uppercase;
             text-decoration: none;
-            padding: 18px 40px;
+            padding: 13px 28px;
             border: none;
             cursor: pointer;
             position: relative;
@@ -673,10 +677,10 @@
         }
 
         .btn-shop-main {
-            background: #25D366; /* Bright WhatsApp Green */
+            background: #25D366;
             color: #ffffff !important;
-            font-size: 1.1rem;
-            padding: 20px 50px;
+            font-size: 0.98rem;
+            padding: 15px 40px;
             border-radius: 8px;
             font-weight: bold;
             box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
@@ -2384,6 +2388,18 @@
         }
 
         /* ========== UNIFIED RESPONSIVE LAYOUT ========== */
+        /* Short Laptop Viewports (e.g., 1366x768 or 1920x1080 at 125%-150% Windows scaling) */
+        @media (max-height: 740px) and (min-width: 769px) {
+            .navbar { padding: 10px 5%; }
+            .nav-logo img { height: 40px; }
+            .hero { padding: 82px 5% 28px; }
+            .hero-badge { margin-bottom: 14px; padding: 6px 18px; }
+            .hero-title { font-size: clamp(1.9rem, 3.8vw, 3.1rem); margin-bottom: 12px; }
+            .hero-subtitle { font-size: 1.08rem; margin-bottom: 20px; }
+            .btn-shop-main { padding: 13px 34px; font-size: 0.92rem; }
+            .btn { padding: 11px 24px; }
+        }
+        
         @media (max-width: 1200px) {
             .products-grid {
                 grid-template-columns: repeat(3, minmax(0, 1fr));
