@@ -67,16 +67,26 @@
         }
     }
 
-    function syncCategoryUI() {
+   function syncCategoryUI() {
         document.querySelectorAll('[data-cat-btn]').forEach(el => {
             el.classList.toggle('active', el.dataset.catBtn === activeCategory);
         });
+
+        // Selected category name & count-ah Top Dropdown button-la dynamic-ah update pannum
+        const shopCatLabel = document.getElementById('shop-cat-label');
+        if (shopCatLabel) {
+            const label = activeCategory === 'All' ? 'All Products' : activeCategory;
+            const count = activeCategory === 'All'
+                ? products.length
+                : products.filter(p => p.category === activeCategory).length;
+            shopCatLabel.textContent = `${label} (${count})`;
+        }
     }
 
     function buildCategoryUI() {
         const headerMenu = document.getElementById('header-cat-menu');
         const circleStrip = document.getElementById('category-circles-strip');
-        const sidebarList = document.getElementById('sidebar-cat-list');
+        const shopCatMenu = document.getElementById('shop-cat-menu');
 
         categories.forEach(cat => {
             const label = cat === 'All' ? 'All Products' : cat;
@@ -111,45 +121,51 @@
                 circleStrip.appendChild(item);
             }
 
-            if (sidebarList) {
+            if (shopCatMenu) {
                 const li = document.createElement('li');
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = 'sidebar-cat-btn';
+                btn.className = 'shop-cat-option';
                 btn.dataset.catBtn = cat;
-                btn.innerHTML = `<span>${label}</span><span class="sidebar-cat-count">${count}</span>`;
-                btn.addEventListener('click', () => selectCategory(cat, false));
+                btn.innerHTML = `<span>${label}</span><span class="shop-cat-count">${count}</span>`;
+                btn.addEventListener('click', () => {
+                    selectCategory(cat, false);
+                    toggleShopCatDropdown(false);
+                });
                 li.appendChild(btn);
-                sidebarList.appendChild(li);
+                shopCatMenu.appendChild(li);
             }
         });
 
         syncCategoryUI();
     }
 
-    /* ------------------------------------------------------------------
-       Header All Categories Dropdown (Click Only)
+   /* ------------------------------------------------------------------
+       Shop Section Top Category Dropdown (Click Only)
        ------------------------------------------------------------------ */
-    const headerCatBtn = document.getElementById('header-cat-btn');
-    const headerCatMenu = document.getElementById('header-cat-menu');
+    const shopCatBtn = document.getElementById('shop-cat-btn');
+    const shopCatMenu = document.getElementById('shop-cat-menu');
 
-    function toggleHeaderDropdown(open) {
-        if (!headerCatBtn || !headerCatMenu) return;
-        headerCatBtn.setAttribute('aria-expanded', String(open));
-        if (open) headerCatMenu.removeAttribute('hidden');
-        else headerCatMenu.setAttribute('hidden', '');
+    function toggleShopCatDropdown(open) {
+        if (!shopCatBtn || !shopCatMenu) return;
+        shopCatBtn.setAttribute('aria-expanded', String(open));
+        if (open) shopCatMenu.removeAttribute('hidden');
+        else shopCatMenu.setAttribute('hidden', '');
     }
 
-    if (headerCatBtn && headerCatMenu) {
-        headerCatBtn.addEventListener('click', (e) => {
+    if (shopCatBtn && shopCatMenu) {
+        shopCatBtn.addEventListener('click', (e) => {
             e.stopPropagation();
-            const isOpen = headerCatBtn.getAttribute('aria-expanded') === 'true';
-            toggleHeaderDropdown(!isOpen);
+            const isOpen = shopCatBtn.getAttribute('aria-expanded') === 'true';
+            toggleShopCatDropdown(!isOpen);
         });
         document.addEventListener('click', (e) => {
-            if (!headerCatBtn.contains(e.target) && !headerCatMenu.contains(e.target)) {
-                toggleHeaderDropdown(false);
+            if (!shopCatBtn.contains(e.target) && !shopCatMenu.contains(e.target)) {
+                toggleShopCatDropdown(false);
             }
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') toggleShopCatDropdown(false);
         });
     }
 
