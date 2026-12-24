@@ -1829,3 +1829,6 @@ button, input, select, textarea {
         gap: 12px;
     }
 }
+.header-nav-row {
+    justify-content: center;
+}
