@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -57,7 +57,7 @@
                         <i class="fas fa-search"></i>
                     </button>
                     <a href="#contact" class="icon-action-btn" aria-label="Contact" title="Contact Us">
-                        <i class="fas fa-phone-alt"></i>
+                        <i class="fas fa-phone"></i>
                     </a>
                     <button type="button" class="icon-action-btn" id="open-wishlist-btn" aria-label="Open wishlist" title="Wishlist">
                         <i class="far fa-heart"></i>
@@ -193,28 +193,45 @@
                 </aside>
 
                 <!-- Main Product Area -->
-                <div>
-                    <div class="shop-utility-bar">
-                        <span class="shop-result-count" id="shop-result-count">Showing all products</span>
-                        <div class="shop-controls">
-                            <select id="sort-select" class="sort-select" aria-label="Sort products">
-                                <option value="default">Sort by: Default</option>
-                                <option value="price-asc">Price: Low to High</option>
-                                <option value="price-desc">Price: High to Low</option>
-                            </select>
-                            <div class="view-toggle-group" role="group" aria-label="Layout view">
-                                <button type="button" class="view-toggle-btn active" id="view-grid-btn" aria-label="Grid view">
-                                    <i class="fas fa-th"></i>
-                                </button>
-                                <button type="button" class="view-toggle-btn" id="view-list-btn" aria-label="List view">
-                                    <i class="fas fa-list"></i>
-                                </button>
-                            </div>
+                <div class="shop-layout shop-layout-full">
+                <!-- Top Utility Bar with Category Dropdown, Result Count & Sort -->
+                <div class="shop-utility-bar">
+                    <div class="shop-utility-left">
+                        <!-- Top Category Dropdown (Click panna dhaan open aagum) -->
+                        <div class="shop-cat-dropdown" id="shop-cat-dropdown">
+                            <button type="button" class="shop-cat-btn" id="shop-cat-btn" aria-haspopup="true" aria-expanded="false">
+                                <span class="shop-cat-btn-left">
+                                    <i class="fas fa-sliders-h"></i>
+                                    <span id="shop-cat-label">All Products</span>
+                                </span>
+                                <i class="fas fa-chevron-down shop-cat-chevron"></i>
+                            </button>
+                            <ul class="shop-cat-menu" id="shop-cat-menu" hidden></ul>
                         </div>
+
+                        <span class="shop-result-count" id="shop-result-count">Showing all products</span>
                     </div>
 
-                    <div class="product-grid" id="home-products-grid"></div>
+                    <div class="shop-controls">
+                        <select id="sort-select" class="sort-select" aria-label="Sort products">
+                            <option value="default">Sort by: Default</option>
+                            <option value="price-asc">Price: Low to High</option>
+                            <option value="price-desc">Price: High to Low</option>
+                        </select>
+                        <div class="view-toggle-group" role="group" aria-label="Layout view">
+                            <button type="button" class="view-toggle-btn active" id="view-grid-btn" aria-label="Grid view">
+                                <i class="fas fa-th"></i>
+                            </button>
+                            <button type="button" class="view-toggle-btn" id="view-list-btn" aria-label="List view">
+                                <i class="fas fa-list"></i>
+                            </button>
+                        </div>
+                    </div>
                 </div>
+
+                <!-- Full-Width Product Grid (Left-la endha blank space-um irukadhu) -->
+                <div class="product-grid" id="home-products-grid"></div>
+            </div>
             </div>
         </div>
     </section>
@@ -540,6 +557,6 @@
 
     <div class="ecom-toast" id="ecom-toast"></div>
     <script src="products.js?v=6"></script>
-    <script src="script.js?v=3"></script>
+    <script src="script.js?v=4"></script>
 </body>
 </html>
