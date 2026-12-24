@@ -54,7 +54,7 @@
     function getCategoryImage(cat) {
         if (cat === 'All') return 'Compressed images/logo com.png';
         const match = products.find(p => p.category === cat && p.images && p.images[0]);
-        return match ? match.images[0] : 'Imges/2nd.png';
+        return match ? match.images[0] : 'Imges/2nd.jpg';
     }
 
     function selectCategory(cat, shouldScroll) {
@@ -103,7 +103,7 @@
                 item.dataset.catBtn = cat;
                 item.innerHTML = `
                     <div class="cat-circle-badge">
-                        <img src="${getCategoryImage(cat)}" alt="${label}" loading="lazy" onerror="this.src='Imges/2nd.png'">
+                        <img src="${getCategoryImage(cat)}" alt="${label}" loading="lazy" onerror="this.src='Imges/2nd.jpg'">
                     </div>
                     <span class="cat-circle-label">${label}</span>
                 `;
@@ -198,14 +198,14 @@
             card.className = 'product-card';
             card.style.animationDelay = `${Math.min(idx, 12) * 0.035}s`;
             const isWished = wishlist.has(p.id);
-            const imgSrc = (p.images && p.images[0]) ? p.images[0] : 'Imges/2nd.png';
+            const imgSrc = (p.images && p.images[0]) ? p.images[0] : 'Imges/2nd.jpg';
 
             card.innerHTML = `
                 <div class="product-img-stage">
                     <button type="button" class="wishlist-float-btn ${isWished ? 'active' : ''}" aria-label="Toggle wishlist" title="Save to wishlist">
                         <i class="${isWished ? 'fas' : 'far'} fa-heart"></i>
                     </button>
-                    <img src="${imgSrc}" alt="${p.name}" loading="lazy" onerror="this.src='Imges/2nd.png'">
+                    <img src="${imgSrc}" alt="${p.name}" loading="lazy" decoding="async" onerror="this.src='Imges/2nd.jpg'">
                 </div>
                 <div class="product-card-body">
                     <span class="product-cat-label">${p.category}</span>
@@ -219,8 +219,12 @@
                 e.stopPropagation();
                 toggleWishlist(p.id);
             });
-            card.querySelector('.product-img-stage').addEventListener('click', () => openProductModal(p.id));
-            card.querySelector('.product-card-title').addEventListener('click', () => openProductModal(p.id));
+            card.querySelector('.product-img-stage').addEventListener('click', () => {
+                window.location.href = `product.html?id=${p.id}`;
+            });
+            card.querySelector('.product-card-title').addEventListener('click', () => {
+                window.location.href = `product.html?id=${p.id}`;
+            });
             card.querySelector('.product-add-btn').addEventListener('click', () => addToCart(p.id, 1));
 
             frag.appendChild(card);
@@ -343,7 +347,7 @@
             const row = document.createElement('div');
             row.className = 'drawer-item';
             row.innerHTML = `
-                <img src="${(p.images && p.images[0]) || 'Imges/2nd.png'}" alt="${p.name}" onerror="this.src='Imges/2nd.png'">
+                <img src="${(p.images && p.images[0]) || 'Imges/2nd.jpg'}" alt="${p.name}" onerror="this.src='Imges/2nd.jpg'">
                 <div style="flex:1;min-width:0;">
                     <div style="font-size:0.88rem;font-weight:700;margin-bottom:4px;">${p.name}</div>
                     <div style="font-size:0.82rem;font-weight:700;color:var(--color-primary);margin-bottom:8px;">${p.price}</div>
@@ -411,7 +415,7 @@
             const row = document.createElement('div');
             row.className = 'drawer-item';
             row.innerHTML = `
-                <img src="${(p.images && p.images[0]) || 'Imges/2nd.png'}" alt="${p.name}" onerror="this.src='Imges/2nd.png'">
+                <img src="${(p.images && p.images[0]) || 'Imges/2nd.jpg'}" alt="${p.name}" onerror="this.src='Imges/2nd.jpg'">
                 <div style="flex:1;min-width:0;">
                     <div style="font-size:0.88rem;font-weight:700;">${p.name}</div>
                     <div style="font-size:0.82rem;font-weight:700;color:var(--color-primary);margin:4px 0 8px;">${p.price}</div>
@@ -485,7 +489,7 @@
         document.getElementById('pv-price').textContent = p.price;
         document.getElementById('pv-qty-val').textContent = '1';
 
-        const imgs = (p.images && p.images.length) ? p.images : ['Imges/2nd.png'];
+        const imgs = (p.images && p.images.length) ? p.images : ['Imges/2nd.jpg'];
         const mainImg = document.getElementById('pv-main-img');
         mainImg.src = imgs[0];
         mainImg.alt = p.name;

@@ -133,7 +133,7 @@
             const row = document.createElement('div');
             row.className = 'ecom-cart-item';
             row.innerHTML = `
-                <img src="${p.images[0]}" alt="${p.name}" class="ecom-cart-item-img" onerror="this.src='Imges/2nd.png'">
+                <img src="${p.images[0]}" alt="${p.name}" class="ecom-cart-item-img" onerror="this.src='Imges/2nd.jpg'">
                 <div class="ecom-cart-item-info">
                     <div class="ecom-cart-item-name">${p.name}</div>
                     <div class="ecom-cart-item-price">${p.price}</div>
@@ -216,7 +216,7 @@
                     <button type="button" class="ecom-icon-btn" aria-label="Share" title="Share product">↗</button>
                 </div>
                 <a href="product.html?id=${product.id}" class="ecom-card-link" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;">
-                    <img src="${product.images[0]}" alt="${product.name}" loading="lazy" onerror="this.src='Imges/2nd.png'">
+                    <img src="${product.images[0]}" alt="${product.name}" loading="lazy" onerror="this.src='Imges/2nd.jpg'">
                 </a>
             </div>
             <div class="ecom-card-body">
