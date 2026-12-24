@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shop | Thanmathi Exports</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600;700&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="shop-ui.css?v=1">
+    <link rel="stylesheet" href="shop-ui.css?v=2">
     <style>
         body { margin: 0; font-family: 'Montserrat', sans-serif; background: #0a0a0a; color: #fff; }
         .navbar { position: sticky; top: 0; z-index: 100; padding: 18px 5%; background: rgba(17, 17, 17, 0.92); backdrop-filter: blur(10px); display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(212, 175, 55, 0.25); }
@@ -50,9 +50,9 @@
 
     <div class="category-filters" id="filters"></div>
     <div class="product-grid" id="grid"></div>
-
-    <script src="products.js?v=5"></script>
-    <script src="cart.js?v=1"></script>
+    
+    <script src="products.js?v=6"></script>
+    <script src="cart.js?v=3"></script>
     <script>
         const categories = ["All", ...new Set(catalogProducts.map(p => p.category))];
         const filtersDiv = document.getElementById('filters');
