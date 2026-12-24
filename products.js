@@ -1,6 +1,20 @@
-const whatsappNumber = "919942415151"; 
+const whatsappNumber = "919942415151";
 
 const catalogProducts = [
+    // 1. PRIORITY: First 3 Areca Plates (12", 8", 5")
+    { id: 28, category: "Areca Plates", name: "Areca Plate - 12 Inch", price: "Contact for price", description: "Eco-friendly, biodegradable 12-inch round areca palm leaf dinner plate.", images: ["products images for shop/areca plates 12 8 5 inch.jpg", "products images for shop/areca 5 inch bowl.jpg"] },
+    { id: 33, category: "Areca Plates", name: "Areca Plate - 8 Inch", price: "Contact for price", description: "Eco-friendly, biodegradable 8-inch round areca palm leaf medium plate.", images: ["products images for shop/areca plates 12 8 5 inch.jpg", "products images for shop/areca 5 inch bowl.jpg"] },
+    { id: 34, category: "Areca Plates", name: "Areca Plate - 5 Inch", price: "Contact for price", description: "Eco-friendly, biodegradable 5-inch round areca palm leaf snack/side plate.", images: ["products images for shop/areca plates 12 8 5 inch.jpg", "products images for shop/areca 5 inch bowl.jpg"] },
+
+    // 2. PRIORITY: Cooking Oil (Coconut Oil first)
+    { id: 30, category: "Cooking Oil", name: "Coconut Oil", price: "Contact for price", description: "Pure, natural cold-pressed coconut oil crafted from fresh coconuts for cooking and daily use.", images: ["products images for shop/coconut oil.jpg"] },
+    { id: 31, category: "Cooking Oil", name: "Gingelly Oil", price: "Contact for price", description: "Pure, traditional cold-pressed gingelly (sesame) oil rich in natural aroma and nutrients.", images: ["products images for shop/gingelly oil.jpg"] },
+    { id: 32, category: "Cooking Oil", name: "Groundnut Oil", price: "Contact for price", description: "Pure, natural cold-pressed groundnut oil ideal for healthy everyday cooking.", images: ["products images for shop/groundnut oil.jpg"] },
+
+    // Remaining Areca item (Areca Plates filter click panna idhuvum serndhu varum)
+    { id: 29, category: "Areca Plates", name: "Areca 5 Inch Bowl", price: "Contact for price", description: "Natural, biodegradable 5 inch areca palm leaf bowl ideal for serving, events, and hospitality.", images: ["products images for shop/areca 5 inch bowl.jpg", "products images for shop/areca plates 12 8 5 inch.jpg"] },
+
+    // Other Categories
     { id: 1, category: "Agarbathi", name: "Halo Organics - Panchakavya", price: "₹120.00", description: "100gm Pure, Natural, Sacred Agarbatti for devotion and peace. Made with natural ingredients for a peaceful mind.", images: ["products images for shop/panjakavya agarbatti info.jpg", "products images for shop/panjakavya agarbathi.jpeg"] },
     { id: 2, category: "Agarbathi", name: "Halo Organics - Kunguliyam", price: "₹120.00", description: "100gm Pure Resin Traditional Agarbatti. Divine fragrance for temples and home.", images: ["products images for shop/kungiliyam agarbathi.jpeg"] },
     { id: 3, category: "Agarbathi", name: "Halo Organics - Mattipaal", price: "₹120.00", description: "100gm Hand-rolled, soothing and calming fragrance for deep mental relaxation.", images: ["products images for shop/mathipaal agarbathi .jpeg"] },
@@ -26,12 +40,5 @@ const catalogProducts = [
     { id: 24, category: "Roll On Perfume", name: "Halo Pure - Mādrishā Roll On Perfume (10 ml)", price: "Contact for price", description: "10 ml natural roll-on perfume from Halo Pure — Fragrance of Nature. Bold, regal signature fragrance.", images: ["products images for shop/halo pure madrisha roll on perfume.jpg"] },
     { id: 25, category: "Roll On Perfume", name: "Halo Pure - Mādhurā Hridāyā Roll On Perfume (10 ml)", price: "Contact for price", description: "10 ml natural roll-on perfume from Halo Pure — Fragrance of Nature. Sweet, floral-inspired fragrance.", images: ["products images for shop/halo pure madhura hridaya roll on perfume.jpg"] },
     { id: 26, category: "Roll On Perfume", name: "Halo Pure - Shuvēlā Mādhurā Roll On Perfume (10 ml)", price: "Contact for price", description: "10 ml natural roll-on perfume from Halo Pure — Fragrance of Nature. Serene, uplifting natural fragrance.", images: ["products images for shop/halo pure shuvela madhura roll on perfume.jpg"] },
-    { id: 27, category: "Roll On Perfume", name: "Halo Pure - Vibhūti Roll On Perfume (10 ml)", price: "Contact for price", description: "10 ml natural roll-on perfume from Halo Pure — Fragrance of Nature. Pure, devotional sacred aroma.", images: ["products images for shop/halo pure vibhuti roll on perfume.jpg"] },
-    { id: 28, category: "Areca Plates", name: "Areca Plate - 12 Inch", price: "Contact for price", description: "Eco-friendly, biodegradable 12-inch round areca palm leaf dinner plate.", images: ["products images for shop/areca plates 12 8 5 inch.jpg", "products images for shop/areca 5 inch bowl.jpg"] },
-    { id: 33, category: "Areca Plates", name: "Areca Plate - 8 Inch", price: "Contact for price", description: "Eco-friendly, biodegradable 8-inch round areca palm leaf medium plate.", images: ["products images for shop/areca plates 12 8 5 inch.jpg", "products images for shop/areca 5 inch bowl.jpg"] },
-    { id: 34, category: "Areca Plates", name: "Areca Plate - 5 Inch", price: "Contact for price", description: "Eco-friendly, biodegradable 5-inch round areca palm leaf snack/side plate.", images: ["products images for shop/areca plates 12 8 5 inch.jpg", "products images for shop/areca 5 inch bowl.jpg"] },
-    { id: 29, category: "Areca Plates", name: "Areca 5 Inch Bowl", price: "Contact for price", description: "Natural, biodegradable 5 inch areca palm leaf bowl ideal for serving, events, and hospitality.", images: ["products images for shop/areca 5 inch bowl.jpg", "products images for shop/areca plates 12 8 5 inch.jpg"] },
-    { id: 30, category: "Cooking Oil", name: "Coconut Oil", price: "Contact for price", description: "Pure, natural cold-pressed coconut oil crafted from fresh coconuts for cooking and daily use.", images: ["products images for shop/coconut oil.jpg"] },
-    { id: 31, category: "Cooking Oil", name: "Gingelly Oil", price: "Contact for price", description: "Pure, traditional cold-pressed gingelly (sesame) oil rich in natural aroma and nutrients.", images: ["products images for shop/gingelly oil.jpg"] },
-    { id: 32, category: "Cooking Oil", name: "Groundnut Oil", price: "Contact for price", description: "Pure, natural cold-pressed groundnut oil ideal for healthy everyday cooking.", images: ["products images for shop/groundnut oil.jpg"] }
+    { id: 27, category: "Roll On Perfume", name: "Halo Pure - Vibhūti Roll On Perfume (10 ml)", price: "Contact for price", description: "10 ml natural roll-on perfume from Halo Pure — Fragrance of Nature. Pure, devotional sacred aroma.", images: ["products images for shop/halo pure vibhuti roll on perfume.jpg"] }
 ];
