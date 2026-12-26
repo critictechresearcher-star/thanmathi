@@ -233,6 +233,7 @@
                     </div>
                     <button type="button" class="ecom-add-btn">Add to Cart</button>
                 </div>
+                <a href="product.html?id=${product.id}" class="ecom-view-btn">View Cart</a>
             </div>
         `;
 
