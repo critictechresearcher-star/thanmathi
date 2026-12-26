@@ -11,8 +11,9 @@ const catalogProducts = [
     { id: 31, category: "Cooking Oil", name: "Gingelly Oil", price: "Contact for price", description: "Pure, traditional cold-pressed gingelly (sesame) oil rich in natural aroma and nutrients.", images: ["products images for shop/gingelly oil.jpg"] },
     { id: 32, category: "Cooking Oil", name: "Groundnut Oil", price: "Contact for price", description: "Pure, natural cold-pressed groundnut oil ideal for healthy everyday cooking.", images: ["products images for shop/groundnut oil.jpg"] },
 
-    // Remaining Areca item (Areca Plates filter click panna idhuvum serndhu varum)
+    // 3. Areca 5 Inch Bowl followed immediately by Coconut Shell
     { id: 29, category: "Areca Plates", name: "Areca 5 Inch Bowl", price: "Contact for price", description: "Natural, biodegradable 5 inch areca palm leaf bowl ideal for serving, events, and hospitality.", images: ["products images for shop/areca 5 inch bowl.jpg", "products images for shop/areca plates 12 8 5 inch.jpg"] },
+    { id: 16, category: "Coconut Shells", name: "Coconut Shell", price: "Contact for price", description: "Handcrafted natural coconut shell bowls, eco-friendly and biodegradable.", images: ["products images for shop/coconut shell.jpg"] },
 
     // Other Categories
     { id: 1, category: "Agarbathi", name: "Halo Organics - Panchakavya", price: "₹120.00", description: "100gm Pure, Natural, Sacred Agarbatti for devotion and peace. Made with natural ingredients for a peaceful mind.", images: ["products images for shop/panjakavya agarbatti info.jpg", "products images for shop/panjakavya agarbathi.jpeg"] },
@@ -30,7 +31,6 @@ const catalogProducts = [
     { id: 13, category: "Dhoop Sticks", name: "Gold Sandalwood Dhoop", price: "₹80.00", description: "Rich sandal aroma, air purifying smoke. 100% pure and natural incense.", images: ["products images for shop/Doop stick sandal.jpeg", "products images for shop/Screenshot 2026-11-07 142647.png", "products images for shop/Screenshot 2026-11-07 142811.png", "products images for shop/Screenshot 2026-11-07 143046.png"] },
     { id: 14, category: "Dhoop Sticks", name: "Dasangam Dhoop Sticks", price: "₹80.00", description: "Traditional Dasangam dhoop sticks for a sacred environment.", images: ["products images for shop/doop stick dhasangam.jpeg"] },
     { id: 15, category: "Sanitary Napkins", name: "Right Care Sanitary Napkins", price: "₹150.00", description: "Ultra Secure Day & Night sanitary napkins. XL Size.", images: ["products images for shop/rightcare napkin.jpeg", "products images for shop/sanitary napkins.jpeg"] },
-    { id: 16, category: "Coconut Shells", name: "Coconut Shell", price: "Contact for price", description: "Handcrafted natural coconut shell bowls, eco-friendly and biodegradable.", images: ["products images for shop/coconut shell.jpg"] },
     { id: 18, category: "Room Spray", name: "Blooming Bliss Room Spray (200 ml)", price: "Contact for price", description: "A floral room and vehicle air freshener in a 200 ml spray bottle.", images: ["products images for shop/room spray blooming bliss.jpeg"] },
     { id: 19, category: "Room Spray", name: "Luxe Aura Room Spray (200 ml)", price: "Contact for price", description: "A fresh, elegant room and vehicle air freshener in a 200 ml spray bottle.", images: ["products images for shop/room spray luxe aura.jpeg"] },
     { id: 20, category: "Room Spray", name: "Velvet Vapor Room Spray (200 ml)", price: "Contact for price", description: "A floral room and vehicle air freshener in a 200 ml spray bottle.", images: ["products images for shop/room spray velvet vapor.jpeg"] },
