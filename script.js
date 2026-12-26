@@ -49,7 +49,8 @@
     /* ------------------------------------------------------------------
        Categories Setup (Header Dropdown, Circular Badges, Left Sidebar)
        ------------------------------------------------------------------ */
-    const categories = ['All', ...new Set(products.map(p => p.category))];
+    const priorityCats = ['All', 'Areca Plates', 'Coconut Shells', 'Cooking Oil'];
+const categories = [...new Set([...priorityCats, ...products.map(p => p.category)])];
 
     function getCategoryImage(cat) {
         if (cat === 'All') return 'Compressed images/logo com.png';
