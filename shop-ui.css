@@ -611,3 +611,26 @@
         text-align: center;
     }
 }
+
+.ecom-view-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 36px;
+    margin-top: 6px;
+    border-radius: 8px;
+    border: 1.5px solid var(--ecom-green-dark);
+    background: #ffffff;
+    color: var(--ecom-green-dark);
+    font-weight: 600;
+    font-size: 0.84rem;
+    text-decoration: none;
+    transition: background 0.25s ease, color 0.25s ease, transform 0.2s var(--ecom-ease);
+}
+
+.ecom-view-btn:hover {
+    background: var(--ecom-green-dark);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
