@@ -1832,3 +1832,97 @@ button, input, select, textarea {
 .header-nav-row {
     justify-content: center;
 }
+
+/* ========== THIN CONTINUOUS PROMOTIONAL MARQUEE BAR ========== */
+.promo-marquee-bar {
+    width: 100%;
+    height: 26px;
+    background-color: #173B2B;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 26px;
+    letter-spacing: 0.6px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 1001;
+    user-select: none;
+}
+
+.promo-marquee-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    will-change: transform;
+    animation: promoMarqueeScroll 42s linear infinite;
+}
+
+.promo-marquee-bar:hover .promo-marquee-track,
+.promo-marquee-bar:focus-within .promo-marquee-track {
+    animation-play-state: paused;
+}
+
+.promo-marquee-group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.promo-marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    white-space: nowrap;
+    padding-right: 36px;
+}
+
+.promo-highlight {
+    color: #C8E6C9;
+    font-size: 11px;
+}
+
+.promo-sep {
+    color: #A8D5BA;
+    opacity: 0.75;
+    font-weight: 400;
+}
+
+.promo-link {
+    color: #C8E6C9;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.promo-link:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+@keyframes promoMarqueeScroll {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+@media (max-width: 768px) {
+    .promo-marquee-track {
+        animation-duration: 32s;
+    }
+    .promo-marquee-item {
+        gap: 10px;
+        padding-right: 28px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .promo-marquee-track {
+        animation: none;
+    }
+}
