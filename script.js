@@ -228,7 +228,10 @@ const categories = [...new Set([...priorityCats, ...products.map(p => p.category
                     <span class="product-cat-label">${p.category}</span>
                     <h3 class="product-card-title">${p.name}</h3>
                     <div class="product-card-price">${p.price}</div>
-                    <button type="button" class="product-add-btn">Add to Cart</button>
+                    <div class="product-card-actions">
+                        <button type="button" class="product-add-btn">Add to Cart</button>
+                        <a href="product.html?id=${p.id}" class="product-view-btn">View Cart</a>
+                    </div>
                 </div>
             `;
 
