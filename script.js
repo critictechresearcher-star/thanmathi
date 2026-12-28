@@ -188,6 +188,8 @@
             list = [...list].sort((a, b) => (parsePrice(a.price) ?? Infinity) - (parsePrice(b.price) ?? Infinity));
         } else if (sortMode === 'price-desc') {
             list = [...list].sort((a, b) => (parsePrice(b.price) ?? -1) - (parsePrice(a.price) ?? -1));
+        } else {
+            list = [...list].sort((a, b) => categories.indexOf(a.category) - categories.indexOf(b.category));
         }
         return list;
     }

@@ -87,16 +87,18 @@
 
         function applyFilters() {
             const q = searchInput.value.trim().toLowerCase();
-            const filtered = catalogProducts.filter(p => {
-                const matchCat = activeCategory === 'All' || p.category === activeCategory;
-                const matchQuery = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.description.toLowerCase().includes(q);
-                return matchCat && matchQuery;
-            });
+            const filtered = catalogProducts
+                .filter(p => {
+                    const matchCat = activeCategory === 'All' || p.category === activeCategory;
+                    const matchQuery = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.description.toLowerCase().includes(q);
+                    return matchCat && matchQuery;
+                })
+                .sort((a, b) => categories.indexOf(a.category) - categories.indexOf(b.category));
             renderGrid(filtered);
         }
 
         searchInput.addEventListener('input', applyFilters);
-        renderGrid(catalogProducts);
+        applyFilters();
     </script>
 </body>
 </html>
