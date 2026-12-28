@@ -54,7 +54,8 @@
     <script src="products.js?v=8"></script>
     <script src="cart.js?v=3"></script>
     <script>
-        const categories = ["All", ...new Set(catalogProducts.map(p => p.category))];
+        const priorityCats = ['All', 'Cooking Oil', 'Areca Plates', 'Coconut Shells'];
+        const categories = [...new Set([...priorityCats, ...catalogProducts.map(p => p.category)])];
         const filtersDiv = document.getElementById('filters');
         const gridDiv = document.getElementById('grid');
         const searchInput = document.getElementById('shop-search');
