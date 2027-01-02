@@ -193,7 +193,7 @@
             showToast('Your cart is empty');
             return;
         }
-        const phone = (typeof whatsappNumber !== 'undefined') ? whatsappNumber : '919942415151';
+        const phone = (typeof whatsappNumber !== 'undefined') ? whatsappNumber : '919940415151';
         const lines = ['Hello Thanmathi Exports! I would like to order:'];
         cart.forEach(item => {
             const p = (typeof catalogProducts !== 'undefined') ? catalogProducts.find(x => x.id === item.id) : null;

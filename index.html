@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=6">
+    <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -20,7 +20,8 @@
             <!-- Group 1 (Repeated 3x for seamless fill on ultra-wide screens) -->
             <div class="promo-marquee-group">
                 <span class="promo-marquee-item">
-                    <span class="promo-highlight">✦</span> FREE SHIPPING
+                    <span class="promo-highlight">✦</span> FRESH TO FEAST
+                    <span class="promo-sep">|</span> FREE SHIPPING
                     <span class="promo-sep">|</span> NEW ARRIVALS
                     <span class="promo-sep">|</span> <a href="#collections" class="promo-link">SHOP NOW →</a>
                     <span class="promo-sep">|</span> EXCLUSIVE OFFERS
@@ -28,7 +29,8 @@
                     <span class="promo-sep">|</span> <a href="#collections" class="promo-link">SHOP NOW →</a>
                 </span>
                 <span class="promo-marquee-item">
-                    <span class="promo-highlight">✦</span> FREE SHIPPING
+                    <span class="promo-highlight">✦</span> FRESH TO FEAST
+                    <span class="promo-sep">|</span> FREE SHIPPING
                     <span class="promo-sep">|</span> NEW ARRIVALS
                     <span class="promo-sep">|</span> <a href="#collections" class="promo-link">SHOP NOW →</a>
                     <span class="promo-sep">|</span> EXCLUSIVE OFFERS
@@ -36,7 +38,8 @@
                     <span class="promo-sep">|</span> <a href="#collections" class="promo-link">SHOP NOW →</a>
                 </span>
                 <span class="promo-marquee-item">
-                    <span class="promo-highlight">✦</span> FREE SHIPPING
+                    <span class="promo-highlight">✦</span> FRESH TO FEAST
+                    <span class="promo-sep">|</span> FREE SHIPPING
                     <span class="promo-sep">|</span> NEW ARRIVALS
                     <span class="promo-sep">|</span> <a href="#collections" class="promo-link">SHOP NOW →</a>
                     <span class="promo-sep">|</span> EXCLUSIVE OFFERS
@@ -87,7 +90,7 @@
                         <img src="Compressed images/logo com.png" alt="Thanmathi Exports Logo">
                         <div class="brand-text">
                             <span class="brand-name">THANMATHI</span>
-                            <span class="brand-tagline">Sustainable • Handcrafted • Ethical</span>
+                            <span class="brand-tagline">Fresh to Feast • Sustainable &amp; Handcrafted</span>
                         </div>
                     </a>
                 </div>
@@ -131,6 +134,11 @@
 
             <!-- Bottom Nav Row (Desktop) -->
             <nav class="header-nav-row" aria-label="Main navigation">
+                <button type="button" class="nav-rotating-product" id="nav-rotating-product" title="Explore Featured Category">
+                    <span class="nav-rot-icon" aria-hidden="true">🌿</span>
+                    <span class="nav-rot-label" id="nav-rot-label">Featured: Cooking Oil</span>
+                    <span class="nav-rot-arrow">→</span>
+                </button>
 
                 <ul class="nav-links">
                     <li><a href="#home">Home</a></li>
@@ -157,8 +165,34 @@
         </div>
     </aside>
 
-<!-- 5. Shop by Category (Circular Pastel Badges) -->
-    <section class="section-pad" id="home">
+    <!-- 3. First-Page E-Commerce Spotlight + Shop by Category -->
+    <section class="hero-section" id="home">
+        <div class="container">
+            <div class="hero-banner hero-spotlight">
+                <div class="hero-content">
+                    <span class="hero-pill">🌿 Fresh to Feast • Sustainable &amp; Handcrafted</span>
+                    <h1 class="hero-title">Transforming Nature's Gifts Into Art</h1>
+                    <p class="hero-subtitle">
+                        Pure cold-pressed cooking oils, natural areca palm tableware, handcrafted coconut shells, and sacred pooja essentials — direct from Southern Tamil Nadu.
+                    </p>
+                    <div class="hero-ctas">
+                        <a href="#collections" class="btn btn-primary">Shop Now →</a>
+                        <a href="shop.html" class="btn btn-outline">Full Catalog</a>
+                    </div>
+                </div>
+
+                <div class="hero-visual hero-rotator-wrap">
+                    <div class="hero-orbit-ring" aria-hidden="true"></div>
+                    <a href="#collections" class="hero-rotator-card" id="hero-rotator-card">
+                        <img id="hero-rotator-img" src="products images for shop/coconut oil.jpg" alt="Featured Thanmathi Product">
+                        <span class="hero-rotator-caption" id="hero-rotator-caption">Cooking Oil</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Shop by Category (Circular Pastel Badges) -->
     <section class="section-pad">
         <div class="container">
             <div class="section-header-row reveal">
@@ -247,7 +281,7 @@
                         <li><span class="contact-icon-dot">👤</span><span>Jothiraj Thangavel</span></li>
                         <li><span class="contact-icon-dot">📍</span><span>Southern Tamil Nadu, India</span></li>
                         <li><span class="contact-icon-dot">📧</span><a href="mailto:info@thanmathiexports.com" onclick="handleMailClick(event, 'info@thanmathiexports.com')">info@thanmathiexports.com</a></li>
-                        <li><span class="contact-icon-dot">📱</span><a href="tel:+919942415151">+91 99424 15151</a></li>
+                        <li><span class="contact-icon-dot">📱</span><a href="tel:+919940415151">+91 99404 15151</a></li>
                     </ul>
                 </div>
 
@@ -311,7 +345,7 @@
                         Transforming agricultural waste into sustainable luxury. Empowering rural communities while protecting our planet.
                     </p>
                     <p style="color:rgba(255,255,255,0.82);font-size:0.85rem;margin:0;">
-                        📞 +91 99424 15151 &nbsp;|&nbsp; ✉️ info@thanmathiexports.com
+                        📞 +91 99404 15151 &nbsp;|&nbsp; ✉️ info@thanmathiexports.com
                     </p>
                 </div>
                 <div class="footer-col">
@@ -421,7 +455,7 @@
     </aside>
 
     <div class="ecom-toast" id="ecom-toast"></div>
-    <script src="products.js?v=8"></script>
-    <script src="script.js?v=7"></script>
+    <script src="products.js?v=9"></script>
+    <script src="script.js?v=8"></script>
 </body>
 </html>

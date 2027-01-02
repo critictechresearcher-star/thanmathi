@@ -5,7 +5,7 @@
     const CART_KEY = 'thanmathi_cart_v1';
     const WISH_KEY = 'thanmathi_wishlist_v1';
     const products = (typeof catalogProducts !== 'undefined') ? catalogProducts : [];
-    const phone = (typeof whatsappNumber !== 'undefined') ? whatsappNumber : '919942415151';
+    const phone = (typeof whatsappNumber !== 'undefined') ? whatsappNumber : '919940415151';
 
     let activeCategory = 'All';
     let searchQuery = '';
@@ -496,7 +496,7 @@
         } else if (tab === 'specs') {
             content.textContent = `Category: ${currentModalProduct.category} • Crafted by Thanmathi Exports, Southern Tamil Nadu, India. Eco-friendly, sustainable & natural.`;
         } else {
-            content.textContent = `Order directly via WhatsApp (+91 99424 15151) or email info@thanmathiexports.com for retail and wholesale inquiries.`;
+            content.textContent = `Order directly via WhatsApp (+91 99404 15151) or email info@thanmathiexports.com for retail and wholesale inquiries.`;
         }
     }
 
@@ -590,6 +590,50 @@
        Hero Carousel, Mobile Menu, Scroll Reveal & Contact Form
        ------------------------------------------------------------------ */
     function initHeroCarousel() {
+        const featuredRotations = [
+            { cat: 'Cooking Oil', label: 'Featured: Cooking Oil', icon: '🥥', img: 'products images for shop/coconut oil.jpg' },
+            { cat: 'Areca Plates', label: 'Featured: Areca Plates', icon: '🍽️', img: 'products images for shop/areca plates 12 8 5 inch.jpg' },
+            { cat: 'Coconut Shells', label: 'Featured: Coconut Shells', icon: '🥥', img: 'products images for shop/coconut shell.jpg' },
+            { cat: 'Agarbathi', label: 'Featured: Agarbathi', icon: '🪔', img: 'products images for shop/panjakavya agarbatti info.jpg' },
+            { cat: 'Roll On Perfume', label: 'Featured: Roll On Perfume', icon: '🌸', img: 'products images for shop/halo pure chandana roll on perfume.jpg' }
+        ];
+
+        const navBtn = document.getElementById('nav-rotating-product');
+        const navLabel = document.getElementById('nav-rot-label');
+        const navIcon = navBtn ? navBtn.querySelector('.nav-rot-icon') : null;
+        const heroCard = document.getElementById('hero-rotator-card');
+        const heroImg = document.getElementById('hero-rotator-img');
+        const heroCaption = document.getElementById('hero-rotator-caption');
+
+        let rotIdx = 0;
+        function applyRotation(idx) {
+            const item = featuredRotations[idx % featuredRotations.length];
+            if (navLabel) navLabel.textContent = item.label;
+            if (navIcon) navIcon.textContent = item.icon;
+            if (heroImg) heroImg.src = item.img;
+            if (heroCaption) heroCaption.textContent = item.cat;
+        }
+
+        if (navBtn) {
+            navBtn.addEventListener('click', () => {
+                selectCategory(featuredRotations[rotIdx % featuredRotations.length].cat, true);
+            });
+        }
+        if (heroCard) {
+            heroCard.addEventListener('click', (e) => {
+                e.preventDefault();
+                selectCategory(featuredRotations[rotIdx % featuredRotations.length].cat, true);
+            });
+        }
+
+        if (navBtn || heroCard) {
+            applyRotation(0);
+            setInterval(() => {
+                rotIdx = (rotIdx + 1) % featuredRotations.length;
+                applyRotation(rotIdx);
+            }, 3500);
+        }
+
         const slides = document.querySelectorAll('.hero-slide');
         const dots = document.querySelectorAll('.hero-dot');
         if (!slides.length) return;
@@ -664,7 +708,7 @@
                 status.style.display = 'block';
                 status.style.background = '#FDECEA';
                 status.style.color = '#B71C1C';
-                status.textContent = 'Could not send right now. Please contact us via WhatsApp (+91 99424 15151).';
+                status.textContent = 'Could not send right now. Please contact us via WhatsApp (+91 99404 15151).';
             } finally {
                 if (btn) { btn.disabled = false; btn.textContent = 'Send Inquiry →'; }
             }

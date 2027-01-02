@@ -1,4 +1,4 @@
-const whatsappNumber = "919942415151";
+const whatsappNumber = "919940415151";
 
 const catalogProducts = [
     { id: 1, category: "Agarbathi", name: "Halo Pure - Panchakavya Agarbatti", price: "₹225.00", description: "100g (25–30 sticks) • 1-Hour Burning Time. Pure, natural, sacred agarbatti for devotion and peace.", images: ["products images for shop/panjakavya agarbatti info.jpg", "products images for shop/halo pure panchakavya agarbatti info.jpg", "products images for shop/panjakavya agarbathi.jpeg"] },
